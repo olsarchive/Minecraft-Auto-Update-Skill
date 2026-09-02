@@ -1,0 +1,21 @@
+# Generated audit and test artifacts
+codex_instance_update_audit_*.json
+codex_*_audit_*.json
+*_update_test_*/
+*_test_*/
+codex_backup_*/
+codex_*_staging_*/
+
+# Logs and launcher state
+logs/
+crash-reports/
+latest.log
+*.log
+*.sqlite
+*.db
+
+# Local tooling
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
