@@ -2,7 +2,7 @@
 
 [English README](README.md)
 
-这是一个可复用的 [Codex skill](https://developers.openai.com/codex/skills/)，用于评估 Minecraft 实例更新；它不会把启动器里的“可更新”标记当作兼容性的证明。
+这是一个可复用的 Agent Skill，用于评估 Minecraft 实例更新；它不会把启动器里的“可更新”标记当作兼容性的证明。
 
 它覆盖已有存档的完整安全链路：盘点、候选分类、隔离副本测试、主实例应用、旧世界验证与临时文件清理。支持任意启动器或手动组装的实例。
 
@@ -24,7 +24,19 @@
 - 全流程模式下，主世界验证通过后，只清理本轮生成的测试与回滚产物。
 - 永远不要上传或提交世界存档、启动器数据库、日志、凭据、个人路径或生成的审计报告。
 
-## 安装
+## Agent 兼容性
+
+流程本身可移植：以 [`SKILL.md`](SKILL.md) 和独立的 PowerShell 审计脚本为准，不局限于 Codex。
+
+| Agent 环境 | 使用方式 |
+| --- | --- |
+| 原生支持 Skills | 将整个目录安装到该 Agent 文档规定的 skills 目录，并在评估 Minecraft 更新时调用它。 |
+| Codex | 安装到 `~/.codex/skills/minecraft-mod-update-safety/`。可选的 `agents/openai.yaml` 仅提供 Codex 的显示元数据。 |
+| 不原生支持 Skills | 克隆或复制本仓库，并明确要求 Agent 在改动 Minecraft 实例前先阅读和遵循 [`SKILL.md`](SKILL.md)。 |
+
+Agent 需要具备本地文件检查能力、必要时运行 PowerShell 的能力，并且在改动主实例前请求授权。具体安装目录和调用方式以所用 Agent 的文档为准。
+
+## 在 Codex 中安装
 
 将整个仓库目录放入 Codex skill 目录：
 
@@ -32,7 +44,7 @@
 ~/.codex/skills/minecraft-mod-update-safety/
 ```
 
-如果你的环境不会自动发现新 skill，请重启或重新加载 Codex。
+如果 Codex 不会自动发现新 skill，请重启或重新加载。其他 Agent 请按上面的兼容性表接入，不使用此 Codex 专用路径。
 
 ## 快速开始
 
@@ -65,7 +77,7 @@
 
 - 审计脚本需要 PowerShell 5.1 或更高版本
 - 使用审计脚本时需要访问 Modrinth API
-- 使用 skill 本身不需要 GitHub
+- 使用该流程不需要 GitHub，也不依赖 Codex
 
 ## 边界
 

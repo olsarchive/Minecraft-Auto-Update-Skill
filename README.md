@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md)
 
-A reusable [Codex skill](https://developers.openai.com/codex/skills/) for evaluating Minecraft instance updates without treating a launcher update badge as proof of compatibility.
+A reusable agent skill for evaluating Minecraft instance updates without treating a launcher update badge as proof of compatibility.
 
 It covers the complete safety path for existing worlds: inventory, candidate classification, disposable-clone testing, main-instance application, real-world verification, and cleanup. It applies to any launcher or manually assembled instance.
 
@@ -24,7 +24,19 @@ It covers the complete safety path for existing worlds: inventory, candidate cla
 - In a full-cycle handoff, remove only run-specific test and rollback artifacts after the main world passes verification.
 - Never publish or commit worlds, launcher databases, logs, credentials, personal paths, or generated audit reports.
 
-## Install
+## Agent Compatibility
+
+The workflow is portable: its source of truth is [`SKILL.md`](SKILL.md), plus a standalone PowerShell audit helper. It is not limited to Codex.
+
+| Agent environment | Use it this way |
+| --- | --- |
+| Native Skills support | Install this folder in that agent's documented skills directory, then invoke it when evaluating Minecraft updates. |
+| Codex | Install under `~/.codex/skills/minecraft-mod-update-safety/`. The optional `agents/openai.yaml` only supplies Codex display metadata. |
+| No native Skills support | Clone or copy this repository and explicitly instruct the agent to read and follow [`SKILL.md`](SKILL.md) before changing the Minecraft instance. |
+
+The agent must be able to inspect local files, run PowerShell where applicable, and ask for approval before modifying a main instance. The exact installation path and invocation syntax are determined by the host agent.
+
+## Install in Codex
 
 Copy this repository folder into your Codex skills directory:
 
@@ -32,7 +44,7 @@ Copy this repository folder into your Codex skills directory:
 ~/.codex/skills/minecraft-mod-update-safety/
 ```
 
-Restart or reload Codex if your environment does not discover skills dynamically.
+Restart or reload Codex if it does not discover skills dynamically. For other agents, use the compatibility table above rather than this Codex-specific path.
 
 ## Quick Start
 
@@ -65,7 +77,7 @@ For every candidate, follow the workflow in [`SKILL.md`](SKILL.md): inspect loca
 
 - PowerShell 5.1+ for the audit helper
 - Network access to the Modrinth API when using the audit helper
-- GitHub is not required to use the skill
+- GitHub and Codex are not required to use the workflow
 
 ## Scope Limits
 
