@@ -21,7 +21,7 @@
 - 有重要存档的整合包不要使用批量“全部更新”。
 - 每次只在隔离副本中测试一条紧密相关的依赖链或内容面。
 - 未获得用户明确许可前，主实例不做任何改动。
-- 全流程模式下，主世界验证通过后，只清理本轮生成的测试与回滚产物。
+- 默认保留备份，验证通过后仅清理用户明确批准的临时产物。删除备份须另获授权并有可靠的替代恢复方式。
 - 永远不要上传或提交世界存档、启动器数据库、日志、凭据、个人路径或生成的审计报告。
 
 ## Agent 兼容性
@@ -73,10 +73,16 @@ Agent 需要具备本地文件检查能力、必要时运行 PowerShell 的能�
 | `unknown source` | 本地文件无法匹配到权威发布源。 |
 | `manual verification required` | 本地补丁或自定义内容需要人工检查。 |
 
+## 新增保护
+
+- 离线盘点：`./scripts/audit-modrinth-candidates.ps1 -InstancePath ./instance -Offline`。联机会发送文件哈希，须先核实并明确指定游戏版本和加载器。默认向控制台输出 JSON 数组，可指定输入目录之外的新文件 `-OutputPath`。散装目录需人工检查；查询失败不等于已是最新。
+- [设置保护](references/settings-check.md) 与[维护决策](references/maintenance.md)：失败启动也检查，按收益、保档风险、补丁退出条件决定是否值得更新。
+- 离线测试：`python -B -m unittest discover -s tests -v`。使用合成样本，不启动游戏，不证明实际兼容。
+
 ## 环境要求
 
 - 审计脚本需要 PowerShell 5.1 或更高版本
-- 使用审计脚本时需要访问 Modrinth API
+- 仅在线查候选时需要访问 Modrinth API；设置检查与测试使用 Python 3.11+
 - 使用该流程不需要 GitHub，也不依赖 Codex
 
 ## 边界

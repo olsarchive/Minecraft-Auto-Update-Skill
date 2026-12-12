@@ -21,7 +21,7 @@ It covers the complete safety path for existing worlds: inventory, candidate cla
 - Do not use a bulk `Update all` action for a modpack with worlds that matter.
 - Test one dependency chain or content surface at a time in a disposable clone.
 - Keep the main instance untouched until the user explicitly approves application.
-- In a full-cycle handoff, remove only run-specific test and rollback artifacts after the main world passes verification.
+- Keep backups by default. Only clean explicitly approved temporary artifacts after verification. Backup deletion needs separate approval and a verified alternative.
 - Never publish or commit worlds, launcher databases, logs, credentials, personal paths, or generated audit reports.
 
 ## Agent Compatibility
@@ -73,10 +73,16 @@ For every candidate, follow the workflow in [`SKILL.md`](SKILL.md): inspect loca
 | `unknown source` | The local file cannot be matched to an authoritative release. |
 | `manual verification required` | A local patch or custom content surface requires human review. |
 
+### New safeguards
+
+- Offline inventory: `./scripts/audit-modrinth-candidates.ps1 -InstancePath ./instance -Offline`. Online mode sends file hashes and requires an explicit game version and loader. Confirm both against the actual profile. JSON is an array on stdout unless a new external `-OutputPath` is supplied. Unrecognized files and directories require manual review. A network error is not "current".
+- [Settings comparison](references/settings-check.md) and [maintenance decisions](references/maintenance.md) cover failed launches, rollback, update value, local patch retirement and retest boundaries.
+- Run `python -B -m unittest discover -s tests -v` for synthetic offline checks. These do not launch Minecraft or establish compatibility.
+
 ## Requirements
 
 - PowerShell 5.1+ for the audit helper
-- Network access to the Modrinth API when using the audit helper
+- Python 3.11+ for settings comparison and tests; network access only for online candidate lookup
 - GitHub and Codex are not required to use the workflow
 
 ## Scope Limits
