@@ -1,6 +1,6 @@
 ---
 name: minecraft-mod-update-safety
-description: "Use when auditing, testing, applying, or verifying Minecraft instance updates across any launcher, especially when existing worlds, custom content, resource packs, shaders, or scripts must be preserved."
+description: "Use when auditing, testing or applying Minecraft updates, or diagnosing modpack lag, flight stalls and Distant Horizons conflicts. Covers existing worlds, scripts, resources and shaders on any launcher."
 ---
 
 # Minecraft Instance Update Safety
@@ -8,6 +8,8 @@ description: "Use when auditing, testing, applying, or verifying Minecraft insta
 Safely identify which updates are actually usable for a specific Minecraft instance. "Update" means every installed component that can affect the instance, not only code mods: mods and libraries, resource packs, shader packs, world datapacks, global datapacks, KubeJS/custom scripts, and their compatibility content. A launcher update arrow, a release page, or a version number is only a candidate, never compatibility proof.
 
 ## Decide before changing anything
+
+For lag or flight stalls, start with [one workload comparison](references/performance.md), not a release scan. Return the changed input, measured effect, first new failure and untested behavior; keep raw logs local.
 
 For upstream pack migrations use a three-way comparison (author old/new and local), not a list of latest releases. For individual updates follow this workflow. Confirm the plan and authorization first; audit-only never implies installation or cleanup.
 
