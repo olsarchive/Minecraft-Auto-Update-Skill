@@ -12,6 +12,14 @@ Read only the matching case. Diagnosis is read-only. Keep the main guide's appro
 
 Keep one evidence row per case: input fingerprint (build, relevant config, world state) · action and duration · before → after · first distinct error and count · verdict. Filter logs by phase, dimension, exception and first relevant mod frame. Reuse unchanged evidence, not a previous verdict after a relevant input changes.
 
+## When a mounted flight is the benchmark
+
+1. Freeze the seed, untouched route, build, settings and shader. Restore the same starting copy for each variant. Separate loading and icon rebuilds, first flight and repeat. Run an unchanged control, not just two candidates.
+2. Use the actual rider and input path. Check control, mount identity on both sides, sustained displacement, altitude and achieved speed. A held key, a mounted flag or scripted position changes do not demonstrate fast flight. Compare the same speed band and distance for each mount and dimension.
+3. Sample a point ahead of the mount, separately from the view edge. Count server-ready, sendable (including missing neighbours), client-present and actually visible independently. Record the denominator and missed observations. A server-ready chunk may still be unsendable. Never bypass readiness checks to reduce misses.
+4. Record frame times and tick times separately. Verify display activity and OS foreground ownership during the run, not just game focus. If they disagree, reject the FPS comparison, finish saving and restore the fixture. Don't infer another machine's FPS. Diagnose presentation waits separately from terrain generation.
+5. On turns, dismount, dimension changes and exit, verify temporary requests drain, unrelated work progresses and saves complete. Compare repeated control terrain samples before attributing a difference. A warm pass, successful launch or normal exit cannot override a cold failure.
+
 ## Distant Horizons and dimensions
 
 - Check effective settings and renderer startup. **Visible LODs**, **background LOD building** and **persistent playable chunks** answer different questions. Check the installed version's generation plan and chunk mode together. Do not infer generation from a radius or a toggle.
